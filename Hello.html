@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<script>document.documentElement.classList.add('js');</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بانگهێشتنامە</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple-deep:#2c1544;
+    --purple-mid:#4a2668;
+    --purple-soft:#6b3d8f;
+    --orange-fire:#e8622c;
+    --orange-warm:#f2994a;
+    --cream:#f7f1e6;
+    --gold-line:#d9a66c;
+    --text-on-dark:#f3e9df;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    font-family:'Noto Naskh Arabic', serif;
+    background:var(--cream);
+    color:var(--purple-deep);
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,.display{
+    font-family:'Noto Kufi Arabic', sans-serif;
+  }
+
+  /* ---------- Kilim motif (signature element) ---------- */
+  .kilim-strip{
+    width:100%;
+    height:18px;
+    background-image:
+      linear-gradient(135deg, var(--orange-fire) 25%, transparent 25%),
+      linear-gradient(225deg, var(--orange-fire) 25%, transparent 25%),
+      linear-gradient(45deg, var(--orange-fire) 25%, transparent 25%),
+      linear-gradient(315deg, var(--orange-fire) 25%, transparent 25%);
+    background-position: 9px 0, 9px 0, 0 0, 0 0;
+    background-size: 18px 18px;
+    background-repeat: repeat-x;
+    opacity:0.9;
+    animation: weave 14s linear infinite;
+  }
+  .kilim-strip.on-dark{opacity:0.85;}
+  .kilim-strip.gold{
+    background-image:
+      linear-gradient(135deg, var(--gold-line) 25%, transparent 25%),
+      linear-gradient(225deg, var(--gold-line) 25%, transparent 25%),
+      linear-gradient(45deg, var(--gold-line) 25%, transparent 25%),
+      linear-gradient(315deg, var(--gold-line) 25%, transparent 25%);
+  }
+  @keyframes weave{
+    from{transform:translateX(0);}
+    to{transform:translateX(-18px);}
+  }
+
+  /* ---------- Section base ---------- */
+  section{
+    position:relative;
+    padding:90px 24px;
+  }
+
+  .inner{
+    max-width:760px;
+    margin:0 auto;
+    text-align:center;
+  }
+
+  .reveal{
+    opacity:1;
+    transform:none;
+  }
+  html.js .reveal{
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity 0.9s ease, transform 0.9s ease;
+  }
+  html.js .reveal.visible{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:60px 24px;
+    background:
+      radial-gradient(circle at 50% 20%, var(--purple-soft) 0%, transparent 55%),
+      linear-gradient(160deg, var(--purple-deep) 0%, #1c0d30 100%);
+    color:var(--text-on-dark);
+    position:relative;
+    overflow:hidden;
+  }
+
+  .hero::before,
+  .hero::after{
+    content:"";
+    position:absolute;
+    width:280px;
+    height:280px;
+    border:1.5px solid rgba(242,153,74,0.25);
+    transform:rotate(45deg);
+    animation: driftSlow 10s ease-in-out infinite;
+  }
+  .hero::before{top:-90px; right:-90px; animation-delay:0s;}
+  .hero::after{bottom:-90px; left:-90px; animation-delay:1.5s;}
+
+  @keyframes driftSlow{
+    0%, 100%{transform:rotate(45deg) translateY(0);}
+    50%{transform:rotate(45deg) translateY(14px);}
+  }
+
+  /* floating kilim diamonds ambient in hero */
+  .floater{
+    position:absolute;
+    width:14px;
+    height:14px;
+    background:var(--orange-fire);
+    opacity:0.35;
+    transform:rotate(45deg);
+    animation: floatUp 9s ease-in-out infinite;
+  }
+  .floater:nth-child(1){top:22%; left:12%; animation-delay:0.2s; width:10px; height:10px;}
+  .floater:nth-child(2){top:65%; left:20%; animation-delay:2.1s; background:var(--orange-warm);}
+  .floater:nth-child(3){top:30%; left:82%; animation-delay:3.4s; width:9px; height:9px;}
+  .floater:nth-child(4){top:70%; left:78%; animation-delay:1.1s; background:var(--orange-warm);}
+  @keyframes floatUp{
+    0%, 100%{transform:rotate(45deg) translateY(0); opacity:0.25;}
+    50%{transform:rotate(45deg) translateY(-18px); opacity:0.55;}
+  }
+
+  /* ---- Envelope opening intro (signature element) ---- */
+  .envelope-scene{
+    display:none;
+    position:absolute;
+    inset:0;
+    align-items:center;
+    justify-content:center;
+    z-index:5;
+    perspective:1400px;
+  }
+  html.js .envelope-scene{
+    display:flex;
+    animation: sceneFade 0.7s ease-in 2.3s forwards;
+  }
+  @keyframes sceneFade{
+    to{opacity:0; visibility:hidden;}
+  }
+  .envelope{
+    position:relative;
+    width:210px;
+    height:145px;
+    transform-style:preserve-3d;
+    animation: envSettle 0.6s ease-out;
+  }
+  @keyframes envSettle{
+    from{opacity:0; transform:translateY(18px) scale(0.94);}
+    to{opacity:1; transform:translateY(0) scale(1);}
+  }
+  .env-back{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(135deg, var(--purple-mid), #1c0d30);
+    border-radius:3px;
+    box-shadow:0 25px 70px rgba(0,0,0,0.45);
+    border:1px solid rgba(242,153,74,0.25);
+  }
+  .env-flap{
+    position:absolute;
+    top:0; left:0;
+    width:100%;
+    height:100%;
+    background:linear-gradient(160deg, var(--purple-soft), var(--purple-mid));
+    clip-path:polygon(0 0, 50% 58%, 100% 0);
+    transform-origin:top center;
+    border-radius:3px 3px 0 0;
+    animation: flapOpen 0.9s cubic-bezier(.6,0,.4,1) 0.5s forwards;
+  }
+  @keyframes flapOpen{
+    to{transform:rotateX(-178deg);}
+  }
+  .env-seal{
+    position:absolute;
+    top:26%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:34px;
+    height:34px;
+    background:var(--orange-fire);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:0.85rem;
+    color:var(--cream);
+    font-family:'Noto Kufi Arabic', sans-serif;
+    box-shadow:0 4px 14px rgba(232,98,44,0.5);
+    animation: sealFade 0.4s ease-in 0.45s forwards;
+  }
+  @keyframes sealFade{
+    to{opacity:0; transform:translate(-50%,-50%) scale(0.5);}
+  }
+  .env-card{
+    position:absolute;
+    left:12%;
+    right:12%;
+    top:18%;
+    height:64%;
+    background:var(--cream);
+    border-radius:2px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    opacity:0;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    animation: cardRise 1s cubic-bezier(.5,0,.3,1) 1.25s forwards;
+  }
+  .env-card span{
+    font-family:'Noto Kufi Arabic', sans-serif;
+    color:var(--purple-deep);
+    font-size:0.85rem;
+    letter-spacing:0.03em;
+  }
+  @keyframes cardRise{
+    0%{opacity:0; transform:translateY(6px) scale(0.9);}
+    45%{opacity:1; transform:translateY(0) scale(1);}
+    100%{opacity:1; transform:translateY(-190px) scale(2.6);}
+  }
+
+  .hero-content{
+    position:relative;
+    z-index:2;
+    opacity:1;
+  }
+  html.js .hero-content{
+    opacity:0;
+    animation: heroFadeIn 1s ease-out 2.15s forwards;
+  }
+  @keyframes heroFadeIn{
+    to{opacity:1;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .envelope-scene{display:none;}
+    .hero-content{opacity:1; animation:none;}
+    .floater{display:none;}
+  }
+
+  .eyebrow{
+    font-family:'Noto Kufi Arabic', sans-serif;
+    letter-spacing:0.08em;
+    color:var(--orange-warm);
+    font-size:0.95rem;
+    margin-bottom:22px;
+    font-weight:500;
+  }
+
+  .hero h1{
+    font-size:clamp(2.4rem, 7vw, 4.2rem);
+    font-weight:800;
+    line-height:1.25;
+    margin-bottom:10px;
+  }
+
+  .hero .and{
+    color:var(--orange-fire);
+    font-size:clamp(1.6rem, 4vw, 2.2rem);
+    margin:6px 0;
+    font-weight:500;
+  }
+
+  .hero-divider{
+    width:120px;
+    margin:34px auto;
+    overflow:hidden;
+  }
+
+  .hero-sub{
+    font-size:1.15rem;
+    line-height:2;
+    max-width:520px;
+    color:var(--text-on-dark);
+    opacity:0.92;
+  }
+
+  .hero-date-pill{
+    margin-top:36px;
+    display:inline-block;
+    padding:10px 28px;
+    border:1px solid var(--orange-fire);
+    border-radius:999px;
+    font-family:'Noto Kufi Arabic', sans-serif;
+    font-size:0.95rem;
+    color:var(--orange-warm);
+    letter-spacing:0.03em;
+    animation: pulseGlow 2.8s ease-in-out infinite;
+  }
+  @keyframes pulseGlow{
+    0%, 100%{box-shadow:0 0 0 rgba(232,98,44,0);}
+    50%{box-shadow:0 0 18px rgba(232,98,44,0.35);}
+  }
+
+  /* ---------- WELCOME ---------- */
+  .welcome{
+    background:var(--cream);
+    position:relative;
+    overflow:hidden;
+  }
+  .welcome-ornament{
+    position:absolute;
+    width:60px;
+    height:60px;
+    border:1.5px solid rgba(232,98,44,0.25);
+    transform:rotate(45deg);
+    animation: driftSlow 12s ease-in-out infinite;
+  }
+  .welcome-ornament.tl{top:24px; right:24px;}
+  .welcome-ornament.br{bottom:24px; left:24px; animation-delay:2s;}
+  .welcome h2{
+    font-size:clamp(1.6rem, 3.5vw, 2.1rem);
+    color:var(--purple-deep);
+    margin-bottom:26px;
+    font-weight:700;
+  }
+  .welcome p{
+    font-size:1.2rem;
+    line-height:2.1;
+    color:#3d2a55;
+  }
+  .welcome .signature-line{
+    margin-top:40px;
+    font-family:'Noto Kufi Arabic', sans-serif;
+    color:var(--orange-fire);
+    font-size:1rem;
+    letter-spacing:0.04em;
+  }
+
+  /* ---------- DETAILS ---------- */
+  .details{
+    background:var(--purple-deep);
+    color:var(--text-on-dark);
+    position:relative;
+  }
+  .details h2{
+    font-size:clamp(1.6rem, 3.5vw, 2.1rem);
+    margin-bottom:50px;
+    font-weight:700;
+  }
+  .detail-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:28px;
+    max-width:640px;
+    margin:0 auto;
+  }
+  .detail-card{
+    opacity:1;
+    transform:none;
+  }
+  html.js .detail-card{
+    opacity:0;
+    transform:translateY(18px);
+  }
+  html.js .inner.visible .detail-card{
+    opacity:1;
+    transform:translateY(0);
+    transition:opacity 0.6s ease, transform 0.6s ease;
+  }
+  html.js .inner.visible .detail-card:nth-child(1){transition-delay:0.05s;}
+  html.js .inner.visible .detail-card:nth-child(2){transition-delay:0.18s;}
+  html.js .inner.visible .detail-card:nth-child(3){transition-delay:0.31s;}
+  html.js .inner.visible .detail-card:nth-child(4){transition-delay:0.44s;}
+  @media (max-width:600px){
+    .detail-grid{grid-template-columns:1fr;}
+  }
+  .detail-card{
+    background:rgba(242,153,74,0.06);
+    border:1px solid rgba(242,153,74,0.3);
+    border-radius:6px;
+    padding:28px 20px;
+    transition:transform 0.35s ease, background 0.35s ease, border-color 0.35s ease;
+  }
+  .detail-card:hover{
+    transform:translateY(-6px);
+    background:rgba(242,153,74,0.12);
+    border-color:rgba(242,153,74,0.6);
+  }
+  .detail-card:hover .icon{
+    animation: iconPop 0.5s ease;
+  }
+  @keyframes iconPop{
+    0%{transform:scale(1) rotate(0);}
+    40%{transform:scale(1.25) rotate(-6deg);}
+    100%{transform:scale(1) rotate(0);}
+  }
+  .detail-card .icon{
+    font-size:1.6rem;
+    margin-bottom:12px;
+    display:block;
+  }
+  .detail-card .label{
+    font-family:'Noto Kufi Arabic', sans-serif;
+    color:var(--orange-warm);
+    font-size:0.9rem;
+    margin-bottom:8px;
+    letter-spacing:0.03em;
+  }
+  .detail-card .value{
+    font-size:1.15rem;
+    line-height:1.7;
+  }
+  .map-note{
+    margin-top:36px;
+    font-size:0.95rem;
+    opacity:0.75;
+  }
+
+  /* ---------- SCHEDULE ---------- */
+  .schedule{
+    background:var(--cream);
+  }
+  .schedule h2{
+    font-size:clamp(1.6rem, 3.5vw, 2.1rem);
+    color:var(--purple-deep);
+    margin-bottom:56px;
+    font-weight:700;
+  }
+  .timeline{
+    max-width:520px;
+    margin:0 auto;
+    position:relative;
+    padding-right:32px;
+    text-align:right;
+  }
+  .timeline::before{
+    content:"";
+    position:absolute;
+    right:0;
+    top:0;
+    width:2px;
+    height:100%;
+    background:var(--orange-fire);
+    transform-origin:top;
+  }
+  html.js .timeline::before{
+    transform:scaleY(0);
+    transition:transform 1.1s cubic-bezier(.5,0,.3,1);
+  }
+  html.js .inner.visible .timeline::before{
+    transform:scaleY(1);
+  }
+  .timeline-item{
+    position:relative;
+    padding-bottom:44px;
+  }
+  .timeline-item:last-child{padding-bottom:0;}
+  .timeline-item::before{
+    content:"";
+    position:absolute;
+    right:-38px;
+    top:4px;
+    width:12px;
+    height:12px;
+    background:var(--orange-fire);
+    border-radius:2px;
+    transform:rotate(45deg);
+  }
+  html.js .timeline-item::before{
+    transform:rotate(45deg) scale(0);
+    transition:transform 0.4s ease;
+  }
+  html.js .inner.visible .timeline-item::before{
+    transform:rotate(45deg) scale(1);
+  }
+  html.js .inner.visible .timeline-item:nth-child(1)::before{transition-delay:0.3s;}
+  html.js .inner.visible .timeline-item:nth-child(2)::before{transition-delay:0.55s;}
+  html.js .inner.visible .timeline-item:nth-child(3)::before{transition-delay:0.8s;}
+  html.js .inner.visible .timeline-item:nth-child(4)::before{transition-delay:1.05s;}
+  html.js .timeline-item{
+    opacity:0;
+    transition:opacity 0.6s ease;
+  }
+  html.js .inner.visible .timeline-item{opacity:1;}
+  html.js .inner.visible .timeline-item:nth-child(1){transition-delay:0.35s;}
+  html.js .inner.visible .timeline-item:nth-child(2){transition-delay:0.6s;}
+  html.js .inner.visible .timeline-item:nth-child(3){transition-delay:0.85s;}
+  html.js .inner.visible .timeline-item:nth-child(4){transition-delay:1.1s;}
+  .timeline-item .time{
+    font-family:'Noto Kufi Arabic', sans-serif;
+    color:var(--orange-fire);
+    font-weight:700;
+    font-size:1rem;
+    margin-bottom:6px;
+  }
+  .timeline-item .desc{
+    font-size:1.1rem;
+    color:#3d2a55;
+    line-height:1.8;
+  }
+
+  /* ---------- RSVP ---------- */
+  .rsvp{
+    background:linear-gradient(160deg, var(--purple-deep) 0%, #1c0d30 100%);
+    color:var(--text-on-dark);
+    text-align:center;
+  }
+  .rsvp h2{
+    font-size:clamp(1.6rem, 3.5vw, 2.1rem);
+    margin-bottom:28px;
+    font-weight:700;
+  }
+  .venue-icon{
+    width:84px;
+    height:84px;
+    margin:0 auto 18px;
+    border-radius:50%;
+    background:rgba(242,153,74,0.1);
+    border:1.5px solid rgba(242,153,74,0.4);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:2.6rem;
+    animation: iconFloat 3.4s ease-in-out infinite;
+  }
+  @keyframes iconFloat{
+    0%, 100%{transform:translateY(0);}
+    50%{transform:translateY(-8px);}
+  }
+  .venue-name{
+    font-family:'Noto Kufi Arabic', sans-serif;
+    font-size:1.5rem;
+    font-weight:700;
+    color:var(--orange-warm);
+    margin-bottom:4px;
+  }
+  .venue-city{
+    font-size:1.05rem;
+    opacity:0.75;
+    margin-bottom:24px;
+  }
+  .rsvp p{
+    font-size:1.1rem;
+    line-height:1.9;
+    opacity:0.9;
+    max-width:480px;
+    margin:0 auto 34px;
+  }
+  .rsvp-btn{
+    display:inline-block;
+    font-family:'Noto Kufi Arabic', sans-serif;
+    background:var(--orange-fire);
+    color:#fff;
+    border:none;
+    padding:16px 44px;
+    font-size:1.05rem;
+    border-radius:4px;
+    cursor:pointer;
+    letter-spacing:0.03em;
+    transition:background 0.25s ease, transform 0.25s ease;
+    text-decoration:none;
+  }
+  .rsvp-btn{
+    animation: btnGlow 3s ease-in-out infinite;
+  }
+  .rsvp-btn:hover{
+    background:var(--orange-warm);
+    transform:translateY(-3px);
+  }
+  @keyframes btnGlow{
+    0%, 100%{box-shadow:0 0 0 rgba(232,98,44,0);}
+    50%{box-shadow:0 0 24px rgba(232,98,44,0.45);}
+  }
+  .rsvp-contact{
+    margin-top:26px;
+    font-size:0.95rem;
+    opacity:0.75;
+  }
+  .rsvp-heart{
+    margin-top:50px;
+    font-size:1.4rem;
+    letter-spacing:6px;
+  }
+  .rsvp-heart span{
+    display:inline-block;
+    animation: heartFloat 2.6s ease-in-out infinite;
+  }
+  .rsvp-heart span:nth-child(2){animation-delay:0.4s;}
+  @keyframes heartFloat{
+    0%, 100%{transform:translateY(0);}
+    50%{transform:translateY(-6px);}
+  }
+
+  footer{
+    text-align:center;
+    padding:26px;
+    background:var(--purple-deep);
+    color:rgba(243,233,223,0.5);
+    font-size:0.8rem;
+  }
+
+  /* Accessibility: reduced motion */
+  @media (prefers-reduced-motion: reduce){
+    .reveal{transition:none; opacity:1; transform:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* Focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--orange-warm);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== SECTION 1 — HERO ===== -->
+<section class="hero">
+  <div class="floater"></div>
+  <div class="floater"></div>
+  <div class="floater"></div>
+  <div class="floater"></div>
+
+  <div class="envelope-scene" aria-hidden="true">
+    <div class="envelope">
+      <div class="env-back"></div>
+      <div class="env-card"><span>بانگهێشتنامە</span></div>
+      <div class="env-flap"></div>
+      <div class="env-seal">♥</div>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <div class="eyebrow">بانگهێشتنامەی ژنهێنان</div>
+    <h1>ئاواز</h1>
+    <div class="and">و</div>
+    <h1>هۆزان</h1>
+    <div class="hero-divider"><div class="kilim-strip"></div></div>
+    <p class="hero-sub">بەخێربێن — بە خۆشحاڵییەکی گەورەوە بانگهێشتتان دەکەین بۆ بەشداریکردن لە یەکێک لە هەستیارترین ڕۆژەکانی ژیانمان</p>
+    <div class="hero-date-pill">١٢ی گەلاوێژ، ٢٠٢٦</div>
+  </div>
+</section>
+
+<div class="kilim-strip"></div>
+
+<!-- ===== SECTION 2 — WELCOME ===== -->
+<section class="welcome">
+  <div class="welcome-ornament tl"></div>
+  <div class="welcome-ornament br"></div>
+  <div class="inner reveal">
+    <h2>بەخێربێن</h2>
+    <p>
+      لەگەڵ خۆشحاڵی و خۆشەویستی، دەمانەوێت ئەم ڕۆژە هەستیارە لەگەڵ کەسانی خۆشەویستمان بەسەر ببەین.
+      ئامادەبوونتان بۆ ئێمە مانایەکی تایبەتی هەیە و شادیمان تەواو دەکات.
+    </p>
+    <div class="signature-line">خێزانی ئاواز و هۆزان</div>
+  </div>
+</section>
+
+<!-- ===== SECTION 3 — DETAILS ===== -->
+<section class="details">
+  <div class="inner reveal">
+    <h2>وردەکارییەکانی ڕۆژ</h2>
+    <div class="detail-grid">
+      <div class="detail-card">
+        <span class="icon">📅</span>
+        <div class="label">بەروار</div>
+        <div class="value">١٢ی گەلاوێژ، ٢٠٢٦</div>
+      </div>
+      <div class="detail-card">
+        <span class="icon">🕕</span>
+        <div class="label">کاتژمێر</div>
+        <div class="value">٦:٠٠ی ئێوارە</div>
+      </div>
+      <div class="detail-card">
+        <span class="icon">📍</span>
+        <div class="label">شوێن</div>
+        <div class="value">هۆڵی سپی</div>
+      </div>
+      <div class="detail-card">
+        <span class="icon">🗺️</span>
+        <div class="label">ناونیشان</div>
+        <div class="value">هەولێر</div>
+      </div>
+    </div>
+    <div class="map-note">نەخشەی شوێن لە خوارەوەی ئەم بەشە دادەنرێت</div>
+  </div>
+</section>
+
+<div class="kilim-strip gold"></div>
+
+<!-- ===== SECTION 4 — SCHEDULE ===== -->
+<section class="schedule">
+  <div class="inner reveal">
+    <h2>بەرنامەی ڕۆژ</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="time">٦:٠٠</div>
+        <div class="desc">پێشوازی میوانان</div>
+      </div>
+      <div class="timeline-item">
+        <div class="time">٦:٣٠</div>
+        <div class="desc">ئایینی مراسم</div>
+      </div>
+      <div class="timeline-item">
+        <div class="time">٨:٠٠</div>
+        <div class="desc">نانی شێو و ئاهەنگ</div>
+      </div>
+      <div class="timeline-item">
+        <div class="time">١٠:٠٠</div>
+        <div class="desc">سەما و کۆتایی شادی</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 5 — LOCATION / CLOSING ===== -->
+<section class="rsvp">
+  <div class="inner reveal">
+    <h2>شوێنی ئاهەنگەکە</h2>
+    <div class="venue-icon">🏛️</div>
+    <div class="venue-name">هۆڵی سپی</div>
+    <div class="venue-city">هەولێر</div>
+    <p>بۆ ئاسانکردنی گەیشتنتان، شوێنەکە لەسەر نەخشە دەستەبەرە — کلیک لەسەر دوگمەی خوارەوە بکە بۆ کردنەوەی ڕێنیشاندەر</p>
+    <a href="https://www.google.com/maps/place/White+Hall+Erbil.,+Next+to+Social+Academic+Center,+Erbil,+Erbil+Governorate,+44001/@36.2441101,44.0000343,17z/data=!4m6!3m5!1s0x40071f7ecd4c89ff:0x6706fec545548ed9!8m2!3d36.2441101!4d44.0000343!16s%2Fg%2F11j22x_9q8" target="_blank" rel="noopener" class="rsvp-btn">📍 بینینی شوێن لەسەر نەخشە</a>
+    <div class="rsvp-contact">هۆڵی سپی &nbsp;•&nbsp; دەوروبەری سۆشیال ئەکادمیک سەنتەر، هەولێر</div>
+    <div class="rsvp-heart"><span>🧡</span> &nbsp; <span>💜</span></div>
+  </div>
+</section>
+
+<div class="kilim-strip"></div>
+<footer>چاوەڕێی هاتنتان دەکەین بە دڵ و گیان</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.15});
+  revealEls.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
